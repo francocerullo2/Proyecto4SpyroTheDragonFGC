@@ -1,5 +1,6 @@
 package dam.pmdm.spyrothedragon.ui
 
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -24,6 +25,9 @@ class WorldsFragment : Fragment() {
     private lateinit var adapter: WorldsAdapter
     private val worldsList = mutableListOf<World>()
 
+    private var lastWorldName: String? = null
+    private var sameWorldTapCount = 0
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -34,8 +38,18 @@ class WorldsFragment : Fragment() {
 
         recyclerView = binding.recyclerViewWorlds
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
-        adapter = WorldsAdapter(worldsList)
+        adapter = WorldsAdapter(worldsList) { world ->
+            handleWorldTap(world)
+        }
         recyclerView.adapter = adapter
+
+        binding.worldVideoOverlay.setOnClickListener {
+            hideSecretVideo()
+        }
+
+        binding.videoViewWorldSecret.setOnCompletionListener {
+            hideSecretVideo()
+        }
 
         loadWorlds()
         return binding.root
@@ -43,7 +57,38 @@ class WorldsFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        binding.videoViewWorldSecret.stopPlayback()
         _binding = null
+    }
+
+    private fun handleWorldTap(world: World) {
+        val worldName = world.name ?: return
+
+        if (worldName == lastWorldName) {
+            sameWorldTapCount++
+        } else {
+            lastWorldName = worldName
+            sameWorldTapCount = 1
+        }
+
+        if (sameWorldTapCount == 3) {
+            sameWorldTapCount = 0
+            lastWorldName = null
+            showSecretVideo()
+        }
+    }
+
+    private fun showSecretVideo() {
+        val videoUri = Uri.parse("android.resource://${requireContext().packageName}/${R.raw.spyro}")
+
+        binding.worldVideoOverlay.visibility = View.VISIBLE
+        binding.videoViewWorldSecret.setVideoURI(videoUri)
+        binding.videoViewWorldSecret.start()
+    }
+
+    private fun hideSecretVideo() {
+        binding.videoViewWorldSecret.stopPlayback()
+        binding.worldVideoOverlay.visibility = View.GONE
     }
 
     private fun loadWorlds() {
@@ -86,3 +131,4 @@ class WorldsFragment : Fragment() {
         }
     }
 }
+

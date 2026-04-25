@@ -4,6 +4,18 @@
     <string name="characters">Personajes</string>
     <string name="collectibles">Coleccionables</string>
     <string name="title_about">Acerca de</string>
-    <string name="text_about">Aplicación desarrollada por \n <b>Lindsay Barrero Martínez.</b></string>
+    <string name="text_about">Aplicación desarrollada por \n <b>Franco German Cerullo.</b></string>
     <string name="accept">Aceptar</string>
+    <string name="intro_title">BIENVENIDO</string>
+    <string name="intro_subtitle">Prepárate para explorar el mundo mágico de esta aplicación inspirada en Spyro the Dragon.</string>
+    <string name="intro_description">Aquí aprenderás a navegar por pestañas llenas de dragones, mundos fascinantes y montones de tesoros brillantes.</string>
+    <string name="intro_question">¿Listo para empezar?</string>
+    <string name="intro_instruction">Pulsa "Comenzar" y deja que Spyro te guíe a través de esta aventura interactiva.</string>
+    <string name="intro_button">Comenzar</string>
+    <string name="intro_label">Guía de inicio</string>
+    <string name="characters_bubble">Aquí podrás explorar a todos los personajes del mundo de Spyro.</string>
+    <string name="worlds_bubble">Aquí podrás descubrir los mundos disponibles y conocer sus zonas más fascinantes del universo de Spyro.</string>
+    <string name="collectibles_bubble">Aquí podrás ver los coleccionables del universo de Spyro, como gemas, huevos de dragón y otros tesoros especiales.</string>
+    <string name="info_bubble_text">Pulsa este icono para consultar la información de la aplicación y del autor.</string>
+
 </resources>
