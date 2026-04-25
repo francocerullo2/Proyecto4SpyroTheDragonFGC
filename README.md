@@ -35,4 +35,4 @@ Además, durante el desarrollo se ha añadido una guía de inicio interactiva pa
 
 ## Instrucciones de uso
 1. Clona este repositorio:
-    git clone URL_DEL_REPOSITORIO
+    git clone https://github.com/francocerullo2/Proyecto4SpyroTheDragonFGC
